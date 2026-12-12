@@ -25,3 +25,25 @@ fn main() -> ExitCode {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn encodes_cli_expression() {
+        let args = vec!["0x01,0x02,0x03".to_string()];
+        assert_eq!(run(&args).unwrap(), "0xc3010203");
+    }
+
+    #[test]
+    fn joins_multiple_arguments() {
+        let args = vec!["0x01,".to_string(), "0x02".to_string()];
+        assert_eq!(run(&args).unwrap(), "0xc20102");
+    }
+
+    #[test]
+    fn rejects_empty_arguments() {
+        assert!(run(&[]).is_err());
+    }
+}
